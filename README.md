@@ -1,128 +1,39 @@
- Real-Time Stock Tracker & Predictor
+Stock Price Tracker & Predictor
 
-This project is a real-time stock monitoring and prediction system that fetches live prices of Apple (AAPL), Tesla (TSLA), and Microsoft (MSFT) using the yfinance API, stores them in an Excel database, and applies Linear Regression to forecast short-term trends with live-visualized graphs in Jupyter Notebook.
+This project tracks live stock prices of Apple (AAPL), Tesla (TSLA), and Microsoft (MSFT) using the yfinance API, stores the data in Excel, and applies Linear Regression (scikit-learn) to predict short-term price trends. The system also features real-time visualization and email alerts when stock prices fall below specified thresholds.
 
- Features
+Features
 
-✅ Real-Time Stock Data: Fetches stock prices every 5 seconds from Yahoo Finance.
+1) Live Stock Tracking: Fetches the latest stock prices at regular intervals.
 
-✅ Automated Alerts: Sends email notifications via Gmail SMTP when prices fall below user-defined thresholds.
+2) Excel Data Storage: Automatically logs stock prices with timestamps.
 
-✅ Data Logging: Appends each fetch (date, time, and stock prices) into an Excel file (StockTracker.xlsx) for persistent storage (~1000+ records/hour).
+3) Linear Regression Predictions: Generates trend lines and forecasts for upcoming time steps.
 
-✅ Predictive Modeling: Uses Linear Regression (scikit-learn) to forecast the next 10 timestamps for each stock.
+4) Visual Dashboard: Real-time graph updates for clear trend representation.
 
-✅ Live Visualization: Updates charts in real-time with both actual and predicted trends.
+5) Email Alerts: Sends instant Gmail notifications when stocks cross alert thresholds.
 
-✅ Scalable Design: Can be extended to track additional tickers or use advanced ML models (ARIMA, LSTM, etc.).
+Technical Details
 
- Tech Stack
+1) Data Source: Yahoo Finance (yfinance)
 
-Python 3.9+
+2) Data Handling: pandas, openpyxl
 
-Libraries:
+3) Visualization: matplotlib
 
-yfinance → Fetch stock data
+4) Prediction Model: scikit-learn Linear Regression
 
-pandas, openpyxl → Excel storage and manipulation
+5) Automation: Continuous monitoring loop with interval-based updates
 
-matplotlib → Data visualization
+6) Alerts: Gmail SMTP for price-drop notifications
 
-scikit-learn → Linear Regression model
+Achievements
 
-smtplib → Email alerts
+1) 2Automated real-time monitoring and storage of 3 major stocks.
 
-time, datetime, os → Scheduling and file handling
+2) Developed a trend prediction pipeline producing short-term forecasts.
 
-IPython.display → Real-time plot refresh in Jupyter
-
-📂 Project Structure
-📦 stock-tracker
- ┣ 📜 stock_tracker.py        # Main script with data fetching, storage, prediction, plotting
- ┣ 📜 StockTracker.xlsx       # Auto-generated Excel database (time-series stock prices)
- ┣ 📜 README.md               # Documentation
- ┗ 📜 requirements.txt        # Dependencies
-
-⚡ Setup & Installation
-
-Clone repo
-
-git clone https://github.com/yourusername/stock-tracker.git
-cd stock-tracker
-
-
-Install dependencies
-
-pip install -r requirements.txt
-
-
-Set environment variables (for email alerts)
-
-Open the script and update:
-
-EMAIL_ADDRESS = "your_email@gmail.com"
-EMAIL_PASSWORD = "your_app_password"
-TO_EMAIL = "receiver_email@gmail.com"
-
-
-Run the script
-
-python stock_tracker.py
-
-📊 Sample Output
-
-Console Log:
-
-AAPL: $212.45
-TSLA: $189.10
-MSFT: $402.32
-Email sent for TSLA!
-Predictions for next 10 timestamps:
-AAPL: [213.2, 213.3, 213.5, ...]
-TSLA: [189.2, 189.3, 189.4, ...]
-MSFT: [402.5, 402.7, 402.8, ...]
-
-
-Excel (StockTracker.xlsx)
-
-Date	Time	AAPL	TSLA	MSFT	AAPL_Predicted	TSLA_Predicted	MSFT_Predicted
-2025-08-16	10:00:05	212.45	189.10	402.32	212.40	189.08	402.30
-
-Live Chart:
- Line graph showing actual prices with markers + predicted regression trends
-
- Alerts
-
-Trigger Condition: If stock price ≤ target threshold.
-
-Example:
-
-AAPL ≤ $210
-
-TSLA ≤ $190
-
-MSFT ≤ $400
-
-Sends an automated Gmail alert with subject + price snapshot.
-
- Future Improvements
-
-Replace Linear Regression with ARIMA/LSTM models for better accuracy.
-
-Add candlestick charting with mplfinance.
-
-Extend to more tickers with dynamic configuration.
-
-Deploy as a Flask/Django dashboard for real-time web-based monitoring.
-
- Quantifiable Impact
-
-Tracks 3 major stocks at 5-second intervals → ~1000+ data points/hour.
-
-Forecasts next 10 price points per stock in real-time.
-
-Automated alert system ensures zero manual monitoring.
-
- License
+3) Integrated alert mechanism that ensures timely stock tracking.
 
 MIT License © 2025 Sayandip Sharangi
